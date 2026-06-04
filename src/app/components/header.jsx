@@ -45,39 +45,33 @@ function Header() {
 
           {/* DESKTOP NAV */}
           <nav className="hidden items-center gap-8 md:flex">
+{[
+  { name: "Home", path: "/" },
+  { name: "About", path: "/About_us" },
+  {
+    name: "Accreditations & Affiliation",
+    path: "/Accreditations_affiliation",
+  },
+  {
+    name: "Career Placement",
+    path: "/career_placement",
+  },
+  { name: "Contact", path: "/Contact_us" },
+].map((item, i) => (
+  <a
+    key={i}
+    href={item.path}
+    className={`group relative text-sm font-medium transition ${
+      scrolled
+        ? "text-slate-700 hover:text-blue-600"
+        : "text-white hover:text-blue-300"
+    }`}
+  >
+    {item.name}
 
-            {[
-              <a href="/" key="home">
-                Home
-              </a>,
-              <a href="/About_us" key="about">
-                About
-              </a>,
-              <a href="/Accreditations_affiliation" key="accreditation">
-                Accreditations & Affiliation
-              </a>, 
-              <a href="/career_placement" key="placement">
-                Career Placement
-              </a>,
-            
-              <a href="/contact" key="contact">
-                Contact
-              </a>
-            ].map((item, i) => (
-              <a
-                key={i}
-                className={`group relative cursor-pointer text-sm font-medium transition ${
-                  scrolled
-                    ? "text-slate-700 hover:text-blue-600"
-                    : "text-white hover:text-blue-300"
-                }`}
-              >
-                {item}
-
-                <span className="absolute -bottom-1 left-0 h-[2px] w-0 rounded-full bg-blue-500 transition-all duration-300 group-hover:w-full" />
-              </a>
-            ))}
-
+    <span className="absolute -bottom-1 left-0 h-[2px] w-0 rounded-full bg-blue-500 transition-all duration-300 group-hover:w-full" />
+  </a>
+))}
             {/* DROPDOWN */}
             <div
               className="relative"
@@ -129,6 +123,7 @@ function Header() {
             <button className="rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:scale-105 hover:shadow-blue-500/30">
               Apply Now
             </button>
+            
 
           </nav>
 
