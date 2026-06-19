@@ -377,27 +377,38 @@ export default function page() {
         </div>
       </section>
 
-      {/* 6. KEY STRUCTURAL FEATURES & VALUE PILLARS */}
-      <section className="py-16 bg-gray-300 bg-white  border-t border-b border-slate-200/60 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl  mx-auto">
-          <p className="text-sm font-bold uppercase tracking-widest text-blue-500  text-center lg:text-left mb-6">OUR KEY FEATURES</p>
-          <div className="grid grid-cols-1  sm:grid-cols-2 lg:grid-cols-6 gap-4">
-            {features.map((feature, idx) => (
-              <div key={idx} className="  border  p-5 rounded-xl text-center lg:text-left flex flex-col justify-between min-h-[110px] shadow-sm border- bg-blue-100 hover:border-blue-500 transition-all duration-300 group">
-                <div className="w-1.5 h-6 bg-slate-300  group-hover:bg-blue-600 rounded-full mb-3 hidden lg:block transition-colors" />
-                <div>
-                  <p className="text-xs font-black text-slate-900 tracking-tight leading-tight">
-                    {feature.label}
-                  </p>
-                  <p className="text-[11px] text-slate-400 mt-1 font-medium group-hover:text-slate-600 transition-colors">
-                    {feature.sub}
-                  </p>
-                </div>
-              </div>
-            ))}
+   <section className="py-20 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 px-4 sm:px-6 lg:px-8">
+  <div className="max-w-7xl mx-auto">
+    <p className="text-sm font-bold uppercase tracking-[0.3em] text-cyan-400 text-center mb-12">
+      OUR KEY FEATURES
+    </p>
+
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5">
+      {features.map((feature, idx) => (
+        <div
+          key={idx}
+          className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-5 transition-all duration-300 hover:-translate-y-2 hover:border-cyan-400/50"
+        >
+          <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+
+          <div className="relative">
+            <div className="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center mb-4">
+              <div className="w-3 h-3 rounded-full bg-cyan-400" />
+            </div>
+
+            <h3 className="text-sm font-bold text-white leading-tight">
+              {feature.label}
+            </h3>
+
+            <p className="text-xs text-slate-400 mt-2 group-hover:text-slate-300 transition-colors">
+              {feature.sub}
+            </p>
           </div>
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* 7. REWORKED FAQ INTERACTIVE ACCORDION HUB */}
       <section className="py-2 pb-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -416,7 +427,7 @@ export default function page() {
                 onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
                 className="w-full p-4 text-left flex justify-between items-center text-sm sm:text-base font-bold text-slate-900 group"
               >
-                <span className={openFaq === idx ? 'text-blue-950 font-extrabold' : 'group-hover:text-blue-600 transition-colors'}>{faq.q}</span>
+                <span className={openFaq === idx ? 'text-blue-950 font-extrabold text-[16px]' : 'group-hover:text-blue-600 transition-colors'}>{faq.q}</span>
                 <div className={`w-6 h-2 rounded-full flex items-center justify-center transition-colors ${openFaq === idx ? 'bg-blue-50 text-blue-600' : 'bg-slate-50 text-slate-400'}`}>
                   {openFaq === idx ? (
                     <Minus className="w-3.5 h-3.5 flex-shrink-0" />
@@ -427,7 +438,7 @@ export default function page() {
               </button>
               
               <div className={`transition-all duration-500 ease-in-out overflow-hidden ${openFaq === idx ? 'max-h-[300px] opacity-100 border-t border-slate-100' : 'max-h-0 opacity-0 pointer-events-none'}`}>
-                <p className="p-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-light bg-slate-50/50">
+                <p className="p-3 text-[14px] sm:text-sm md:text-base leading-relaxed font-sm bg-slate-50/50">
                   {faq.a}
                 </p>
               </div>
@@ -474,9 +485,7 @@ export default function page() {
               </div>
             </div>
 
-            <p className="text-xs text-slate-500 pt-8 border-t border-white/5 font-light">
-              🛡️ All submitted operational structural parameters remain strictly protected inside high tier data privacy frameworks.
-            </p>
+           
           </div>
 
           {/* Registration Form Box */}

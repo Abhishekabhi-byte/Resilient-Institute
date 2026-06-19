@@ -384,7 +384,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1  sm:grid-cols-2 lg:grid-cols-6 gap-4">
             {features.map((feature, idx) => (
               <div key={idx} className="  border  p-5 rounded-xl text-center lg:text-left flex flex-col justify-between min-h-[110px] shadow-sm border- bg-blue-100 hover:border-blue-500 transition-all duration-300 group">
-                <div className="w-1.5 h-6 bg-slate-300  group-hover:bg-blue-600 rounded-full mb-3 hidden lg:block transition-colors" />
+                <div className="w-1.5 h-6 bg-slate-300  group-hover:bg-blue-800 rounded-full mb-3 hidden lg:block transition-colors" />
                 <div>
                   <p className="text-xs font-black text-slate-900 tracking-tight leading-tight">
                     {feature.label}

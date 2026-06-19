@@ -127,7 +127,7 @@ export default function AboutUs() {
             <div className="absolute inset-0 bg-blue-600 rounded-3xl transform rotate-3 scale-102 opacity-10" />
             <div className="relative bg-gradient-to-b from-slate-800 to-slate-950 text-white rounded-3xl shadow-xl overflow-hidden aspect-[4/5] flex flex-col justify-between p-8 border border-slate-800">
               {/* Note: Drop real image asset URL in the background div below if preferred */}
-              <div className="absolute inset-0 opacity-180 mix-blend-overlay bg-cover bg-center" style={{ backgroundImage: `url('https://resilientinstitute.in/wp-content/uploads/2026/05/Chairman.png')` }} />
+              <div className="absolute inset-0  mix-blend-overlay bg-cover bg-center" style={{ backgroundImage: `url('https://resilientinstitute.in/wp-content/uploads/2026/05/Chairman.png')` }} />
               
               <Quote className="w-12 h-12 text-blue-400 opacity-30 relative z-10" />
               

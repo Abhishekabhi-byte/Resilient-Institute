@@ -5,6 +5,11 @@ import Header from "./components/header";
 import "./globals.css";
 
 
+export const metadata = {
+  title: "Resilient Institute ",
+  description: "Resilient institute provide the best hydraulic learning ",
+  keywords: "Internship, Training, hydraulic institute, institute of hydraulic in gamharia-jharkhand",
+};
 
 export default function RootLayout({ children }) {
   return (
