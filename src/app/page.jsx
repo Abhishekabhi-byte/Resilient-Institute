@@ -36,21 +36,28 @@ export default function page() {
 
   const heroSlides = [
     {
-      image: "https://resilientinstitute.in/wp-content/uploads/2026/04/resized_1.jpg",
+      image: "/training.png",
     
       title: "Transforming Technical Knowledge",
       highlight: "Into Industrial Expertise",
       description: "Empowering Next-Gen engineers, field technicians, and industry specialists with high-fidelity machinery certification systems."
     },
     {
-      image: "https://resilientinstitute.in/wp-content/uploads/2026/04/resized_4.jpg",
+      image: "/home-training.png",
       
       title: "Empowering Ambitious Minds",
       highlight: "With Learn & Earn Ecosystems",
       description: "Bridge the absolute gap between standard technical academia and deployment-ready industrial field mechanics metrics."
     },
     {
-      image: "https://resilientinstitute.in/wp-content/uploads/2026/04/resized_3.jpg",
+      image: "/hyra-tool.png",
+    
+      title: "Mastering Heavy Machinery",
+      highlight: "Via Real-Time Fluid Hydraulics",
+      description: "Gain intense, hands-on mechanical exposure using state-of-the-art testing rigs tailored to international safety standard thresholds."
+    },
+      {
+      image: "/resilient-teach.jpg",
     
       title: "Mastering Heavy Machinery",
       highlight: "Via Real-Time Fluid Hydraulics",
@@ -69,12 +76,6 @@ export default function page() {
   const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
 
-  const stats = [
-    { value: "100%", label: "Practical Training Focus" },
-    { value: "15+", label: "Heavy Industrial Partners" },
-    { value: "500+", label: "Engineers Certified" },
-    { value: "1:1", label: "Live Lab Machine Access" }
-  ];
 
   const valueProps = [
     { 
@@ -161,12 +162,12 @@ export default function page() {
             className={`absolute inset-0 transition-all duration-1000 ease-in-out ${idx === currentSlide ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-105 z-0 pointer-events-none'}`}
           >
             {/* Dynamic Background Image Layer */}
-            <div 
-              className="absolute inset-0 bg-cover bg-center transition-transform duration-[7000ms] ease-out"
-              style={{ 
-                backgroundImage: `linear-gradient(to right, rgba(8, 15, 30, 0.95) 15%, rgba(8, 15, 30, 0.7) 10%, rgba(8, 15, 30, 0.3)), url('${slide.image}')` 
-              }}
-            />
+<div
+  className="absolute inset-0 bg-cover bg-center transition-transform duration-[7000ms] ease-out"
+  style={{
+    backgroundImage: `linear-gradient(to right, rgba(8, 15, 30, 0.95) 15%, rgba(7, 0, 23, 0.3)), url('${slide.image}')`
+  }}
+/>
             
             {/* Slide Content Alignment */}
             <div className="relative max-w-7xl mx-auto h-full flex items-center px-4 sm:px-6 lg:px-8">
@@ -185,12 +186,10 @@ export default function page() {
                 </p>
                 
                 <div className="pt-6 flex flex-col sm:flex-row gap-4">
-                  <a href="#enroll" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-xl shadow-blue-900/30 transition-all hover:-translate-y-0.5">
+                  <a href="Contact_us" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-xl shadow-blue-900/30 transition-all hover:-translate-y-0.5">
                     Enroll Instantly <ArrowRight className="w-4 h-4" />
                   </a>
-                  <a href="#about" className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 text-white font-semibold border border-white/10 text-sm transition-all backdrop-blur-sm">
-                    Explore Our Track Record
-                  </a>
+                
                 </div>
               </div>
             </div>
@@ -227,17 +226,7 @@ export default function page() {
         </div>
       </section>
 
-      {/* 2. LIVE STATISTICS FLASH LINE */}
-      <section className="relative z-20 -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl shadow-xl border border-slate-100 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-100 p-4 lg:p-8">
-          {stats.map((stat, idx) => (
-            <div key={idx} className="p-4 text-center lg:first:pl-0 lg:last:pr-0">
-              <p className="text-3xl sm:text-4xl font-black text-blue-900 tracking-tight">{stat.value}</p>
-              <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">{stat.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+  
 
       {/* 3. CORE INSTITUTE PROFILE ABOUT SECTION */}
       <section id="about" className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -266,9 +255,10 @@ Resilient Institute of Hydraulics is a training and technical development center
             <video
               className="w-full h-[300px] md:h-[450px] object-cover"
               controls
-              poster="/video-poster.jpg" // Optional: Add a poster image
+               // Optional: Add a poster image
             >
-              <source src="/v.mp4" type="video/mp4" />
+                     <source src="https://res.cloudinary.com/dl6q4eiqn/video/upload/v1781522893/IMG_0260_1__compressed_ugawyv.mp4" type="video/mp4" />
+
               Your browser does not support the video tag.
             </video>
           </div>
