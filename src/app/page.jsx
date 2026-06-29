@@ -251,10 +251,10 @@ export default function page() {
              Transforming Talent into   <span className="text-blue-600">Hydraulic Engineers</span> Expertise.
             </h2>
             <p className="text-slate-600 text-base leading-relaxed">
-              Resilient Institute of Hydraulics operates as an elite technical ecosystem dedicated exclusively to delivering deep mechanical fluency in high-pressure fluid power network architectures.
+Resilient Institute of Hydraulics is a training and technical development center, dedicated to imparting knowledge and practical expertise in Hydraulic systems and technologies. The institute focuses on delivering industry-oriented education, hands-on training, and skill development programs tailored to the needs of modern industrial sectors such as mining, steel, manufacturing and heavy engineering.
             </p>
             <p className="text-slate-600 text-base leading-relaxed">
-              Rather than generic vocational courses, our training models focus on the heavy operational realities of modern industrial landscapes. We build elite tactical competency optimized across sectors like <span className="text-slate-900 font-semibold ">heavy mining excavation, advanced automotive setups, automated steel foundries, and marine logistics.</span>
+             With a commitment to excellence and innovation, we combine strong theoretical foundations with practical, real-world applications to prepare students, technicians, and engineers for successful careers in Hydraulic systems. <span className="text-slate-900 font-semibold ">Our mission is to develop a technically skilled workforce that enhances operational efficiency and supports sustainable industrial growth. </span>
             </p>
             <p className="text-slate-500 text-sm italic border-l-4 border-blue-600 pl-4 bg-slate-50 py-3 rounded-r-xl">
               "We provide technicians with the diagnostic capability to accurately read system pressures, identify structural anomalies, and avoid catastrophic operational breakdown costs."

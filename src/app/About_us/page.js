@@ -16,21 +16,21 @@ export default function AboutUs() {
       number: "1",
       title: "Our Vision",
       icon: <Target className="w-6 h-6 text-blue-600" />,
-      text: "To be the most sought-after provider of Hydraulics education and training, empowering learners to innovate and shape the future global landscape.",
+      text: "To be the most sought-after provider of Hydraulics education and training empowering learners to innovate and shape the future.",
       bg: "from-blue-50 to-indigo-50"
     },
     {
       number: "2",
       title: "Our Mission",
       icon: <Rocket className="w-6 h-6 text-emerald-600" />,
-      text: "To create a platform where young minds are empowered with deep technical knowledge, practical skills, and robust moral values through a unique 'Learn and Earn' experiential structure.",
+      text: "To provide accessible high-quality industry relevant technical education and training in Hydraulics to develop industry-ready professionals.",
       bg: "from-emerald-50 to-teal-50"
     },
     {
       number: "3",
       title: "Our Core Values",
       icon: <Heart className="w-6 h-6 text-rose-600" />,
-      text: "Upholding structural integrity, discipline, and relentless perseverance. We foster industrial innovation while shaping ethical, responsible citizens who contribute positively to society.",
+      text: "We are committed to lifelong learning, ensuring every student thrives.",
       bg: "from-rose-50 to-orange-50"
     }
   ];
@@ -147,15 +147,17 @@ export default function AboutUs() {
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Founder & Chairman’s Message</h2>
             <div className="h-1 w-20 bg-blue-600 rounded" />
             
-            <p className="text-slate-800 font-medium text-lg leading-relaxed pt-2">
-              “It gives me great pride and satisfaction to welcome you to Resilient Institute of Hydraulics, Jamshedpur — an Institution built on the strong foundation of vision, dedication, and a commitment to excellence in technical education.”
-            </p>
-            <p className="text-slate-600 text-sm leading-relaxed">
-              When we established this institute, our goal was clear: <strong className="text-slate-900">“to create a platform where young minds could be empowered with knowledge, skills, and values to succeed in a competitive world”</strong>. We envisioned an Institution that not only imparts quality education but also fosters innovation, creativity, and ethical responsibility. We focus on the growth of young minds of this nation towards a unique “Learn and Earn” experience.
-            </p>
-            <p className="text-slate-600 text-sm leading-relaxed">
-              Education, in my view, is the most powerful tool for transformation. We strive to go beyond conventional teaching by encouraging practical learning, industry exposure, and research-driven thinking. Our aim is to produce not just technicians and professionals, but responsible citizens who contribute positively to society.
-            </p>
+                        <p className="text-slate-600 text-md leading-relaxed text-justify">
+It gives me great pride and satisfaction to welcome you to Resilient Institute of Hydraulics, Jamshedpur — an Institution built on the strong foundation of vision, dedication, and a commitment to excellence in technical education. This organisation is geared to achieve the phenomenal growth and success attributed to providing solutions and ease of doing business to the customers.            </p>
+            <p className="text-slate-600 text-md leading-relaxed">
+                             When we established this Institute, our goal was clear: 
+                             <strong className="text-slate-900">“To create a platform where young minds could be empowered with knowledge, skills, and values to succeed in a competitive world”.
+                               </strong>
+                             We envisioned an Institution that not only imparts quality education but also fosters innovation, creativity, and ethical responsibility. We focus on the growth of young minds of this nation towards a unique “Learn and Earn” experience.                                     .      Education, in my view, is the most powerful tool for transformation. At Resilient Institute of Hydraulics, we strive to go beyond conventional teaching by encouraging practical learning, industry exposure, and research-driven thinking. 
+                              </p>
+                              <p>  Our aim is to produce not just technicians and professionals, but responsible citizens who contribute positively to society. With modern infrastructure, experienced faculty, and a learner-centric approach, we remain committed to maintaining the highest standards in education.</p>
+            
+
             
             <div className="bg-white p-4 rounded-xl border border-slate-200 inline-block text-xs font-medium text-slate-700">
               💡 <span className="font-bold text-slate-900">Chairman's Creed:</span> Dream big, work hard, and uphold integrity, discipline, and perseverance.
@@ -175,14 +177,13 @@ export default function AboutUs() {
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Principal’s Message</h2>
             <div className="h-1 w-20 bg-emerald-600 rounded" />
             
-            <p className="text-slate-800 font-medium text-lg leading-relaxed pt-2">
-              “Our vision is to be the most sought-after provider of Hydraulics education and training, empowering learners to innovate and shape the future. We are dedicated to nurturing talent by providing a balanced blend of academic rigour and industry alignment.”
-            </p>
-            <p className="text-slate-600 text-sm leading-relaxed">
-              At our Institute, we emphasize not only technical proficiency but also the development of leadership qualities, strategic communication skills, and a strong sense of personal responsibility. Through modern laboratories, experienced faculty, industry collaborations, and co-curricular activities, we ensure our students are completely prepared to tackle complex real-world challenges.
-            </p>
-            <p className="text-slate-600 text-sm leading-relaxed">
-              I encourage every student to take full advantage of the opportunities provided, stay curious, and work diligently towards achieving their goals. Together, let us build a future driven by knowledge, innovation, and integrity.
+            <p className="text-slate-500 font-medium text-lg leading-relaxed pt-2">
+Resilient Institute of Hydraulics is approved by Indian Iron & Steel Sector Skill Council (IISSSC) and recognized by Parker Hannifin, USA., Pioneer in the field of Hydraulics.       </p>
+            <p className="text-slate-600 text-md leading-relaxed">
+These recognitions reflect our commitment to maintaining high standards of education, infrastructure, and academic delivery. At our Institute, we emphasize not only technical proficiency but also development of leadership qualities, communication skills, and a strong sense of responsibility. Through modern laboratories, experienced faculty, industry collaborations, and co-curricular activities, we ensure our students are well-prepared to face real-world challenges .
+             </p>
+            <p className="text-slate-600 text-md leading-relaxed">
+I encourage every student to take full advantage of the opportunities provided, stay curious, and work diligently towards achieving their goals. Together, let us build a future driven by knowledge, innovation, and integrity.
             </p>
 
             <div className="pt-4 flex flex-wrap gap-3">

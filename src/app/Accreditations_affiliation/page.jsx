@@ -187,7 +187,7 @@ export default function Accreditations_affiliation() {
     
     <div className="bg-white rounded-2xl shadow-md p-4 flex items-center justify-center hover:shadow-xl transition">
       <img
-        src="/t1.jpg"
+        src="/ministry.jpeg"
         alt="MSDE"
         className="h-24 object-contain"
       />
@@ -195,7 +195,7 @@ export default function Accreditations_affiliation() {
 
     <div className="bg-white rounded-2xl shadow-md p-4 flex items-center justify-center hover:shadow-xl transition">
       <img
-        src="/skill-india.png"
+        src="/skill-india.jpeg"
         alt="Skill India"
         className="h-24 object-contain"
       />
@@ -203,7 +203,7 @@ export default function Accreditations_affiliation() {
 
     <div className="bg-white rounded-2xl shadow-md p-4 flex items-center justify-center hover:shadow-xl transition">
       <img
-        src="/iisssc.png"
+        src="/steel.jpeg"
         alt="IISSSC"
         className="h-24 object-contain"
       />
@@ -211,7 +211,7 @@ export default function Accreditations_affiliation() {
 
     <div className="bg-white rounded-2xl shadow-md p-4 flex items-center justify-center hover:shadow-xl transition">
       <img
-        src="/nsdc.png"
+        src="/nsdc.jpeg"
         alt="NSDC"
         className="h-24 object-contain"
       />
