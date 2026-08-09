@@ -7,16 +7,16 @@ export default function Accreditations_affiliation() {
     <div className="bg-slate-50 min-h-screen text-slate-800 antialiased">
       
       {/* Hero Section / Header */}
-      <section className="relative bg-gradient-to-r from-blue-900 to-indigo-950 text-white py-20 px-4 sm:px-6 lg:px-8 text-center shadow-md">
+      <section className="relative bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white py-20 lg:pt-30 px-4 sm:px-6 lg:px-8 text-center shadow-md">
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
         <div className="max-w-4xl mx-auto relative z-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 mb-4 uppercase tracking-wider">
+          <span className="inline-flex mt-8 items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 mb-4 uppercase tracking-wider">
             Official Partnerships
           </span>
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-4">
             Accreditations & Certifications
           </h1>
-          <p className="text-lg sm:text-xl text-blue-100/90 max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="text-lg sm:text-lg text-blue-100/90 max-w-2xl mx-auto font-light leading-relaxed ">
             Ensuring all training programs meet nationally approved skill standards and global industry benchmarks.
           </p>
         </div>
@@ -35,9 +35,9 @@ export default function Accreditations_affiliation() {
               </h2>
             </div>
             <p className="text-slate-600 leading-relaxed text-base sm:text-lg">
-              <strong className="text-slate-900 font-semibold">Resilient Institute of Hydraulics</strong> is an affiliated and accredited training Institute of the <span className="text-blue-700 font-medium">Indian Iron & Steel Sector Skill Council (IISSSC)</span>. This ensures our training programs strictly align with industry requirements.
+              <strong className="text-slate-900 font-semibold text-justify">Resilient Institute of Hydraulics</strong> is an affiliated and accredited training Institute of the <span className="text-blue-700 font-medium">Indian Iron & Steel Sector Skill Council (IISSSC)</span>. This ensures our training programs strictly align with industry requirements.
             </p>
-            <p className="text-slate-600 leading-relaxed">
+            <p className="text-slate-600 leading-relaxed text-justify">
               This accreditation confirms that the institute follows approved curriculum frameworks, quality training processes, standardized assessments, and outcome-based learning—making its certifications widely accepted across industries in India.
             </p>
           </div>
@@ -47,7 +47,7 @@ export default function Accreditations_affiliation() {
             <div>
               <p className="text-xs uppercase tracking-widest text-slate-400 font-mono mb-2">Council Profile</p>
               <h3 className="text-xl font-bold text-white mb-3">About IISSSC</h3>
-              <p className="text-sm text-slate-300 leading-relaxed font-light">
+              <p className="text-sm text-slate-300 leading-relaxed font-light text-justify">
                 The Indian Iron & Steel Sector Skill Council is a National Skill Development Corporation (NSDC)–approved Sector Skill Council, established to develop a skilled workforce for the Iron, Steel, and allied manufacturing sectors.
               </p>
             </div>
@@ -118,7 +118,7 @@ export default function Accreditations_affiliation() {
             {/* Commitment */}
             <div>
               <h3 className="text-2xl font-bold text-slate-900 mb-2">Commitment to Skill India Vision</h3>
-              <p className="text-sm text-slate-500 mb-6">Through its association with the IISSSC, Resilient Institute of Hydraulics actively supports the Government of India’s initiatives:</p>
+              <p className="text-sm text-slate-500 mb-6 text-justify">Through its association with the IISSSC, Resilient Institute of Hydraulics actively supports the Government of India’s initiatives:</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   { title: "Employable Technicians", desc: "Creating industry-ready, highly technical skilled professionals." },
@@ -138,7 +138,7 @@ export default function Accreditations_affiliation() {
             <div className="flex flex-col justify-between">
               <div>
                 <h3 className="text-2xl font-bold text-slate-900 mb-2">Value for Students</h3>
-                <p className="text-sm text-slate-500 mb-6">What you gain as a certified individual from our institute:</p>
+                <p className="text-sm text-slate-500  text-justify mb-6">What you gain as a certified individual from our institute:</p>
                 <div className="space-y-3">
                   {[
                     "Nationally recognized certification valid across India.",
@@ -219,9 +219,9 @@ export default function Accreditations_affiliation() {
 
     <div className="bg-white rounded-2xl shadow-md p-4 flex items-center justify-center hover:shadow-xl transition">
       <img
-        src="/i1sssc.png"
+        src="/Parker-distributor_logo.png"
         alt="Parker Hannifin"
-        className="h-24 object-contain"
+        className="h-24 w-25  object-contain"
       />
     </div>
 

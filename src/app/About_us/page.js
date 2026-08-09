@@ -1,4 +1,7 @@
+"use client"
 import React from 'react';
+import { motion } from "framer-motion";
+
 import { 
   Target, 
   Rocket, 
@@ -8,7 +11,15 @@ import {
   ChevronLeft, 
   ChevronRight, 
   ExternalLink 
+  
 } from 'lucide-react';
+
+import {
+  IoSettingsSharp,
+  IoSchool,
+  IoBarChart,
+  IoPeople,
+} from "react-icons/io5";
 
 export default function AboutUs() {
   const corePrinciples = [
@@ -39,16 +50,16 @@ export default function AboutUs() {
     <div className="bg-white text-slate-900 antialiased min-h-screen">
       
       {/* Hero Header Context Banner */}
-      <section className="relative bg-slate-900 text-white overflow-hidden py-24 px-4 sm:px-6 lg:px-8">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]" />
+      <section className="relative bg-slate-900 text-white overflow-hidden pt-40 py-24 px-4 sm:px-6 lg:px-8">
+        <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900" />
         <div className="relative max-w-5xl mx-auto text-center">
           <span className="text-blue-400 uppercase tracking-widest text-xs font-bold bg-blue-500/10 px-3 py-1.5 rounded-full border border-blue-500/20">
             Get To Know Us
           </span>
-          <h1 className="mt-4 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight">
+          <h1 className="mt-4 text-4xl sm:text-5xl lg:text-5xl font-black tracking-tight">
             About Resilient Institute <br className="hidden sm:inline" /> of Hydraulics
           </h1>
-          <p className="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto font-light">
+          <p className="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto font-light text-justify">
             An institution built on the strong foundation of vision, dedication, and a commitment to absolute excellence in technical education.
           </p>
         </div>
@@ -72,7 +83,7 @@ export default function AboutUs() {
                   </span>
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900 mb-3">{item.title}</h3>
-                <p className="text-slate-700 text-sm leading-relaxed">{item.text}</p>
+                <p className="text-slate-700 text-sm  text-justify leading-relaxed">{item.text}</p>
               </div>
               
               {/* Pagination Mimic Bar indicating 1-2-3 */}
@@ -94,8 +105,8 @@ export default function AboutUs() {
       </section>
 
       {/* Global Accreditations & Recognitions Bar */}
-      <section className="max-w-5xl mx-auto py-16 px-4 text-center">
-        <p className="text-xs uppercase tracking-widest font-bold text-slate-400 mb-6">Approved & Industry Recognized By</p>
+      <section className="max-w-5xl mx-auto py-14 px-4 text-center">
+        <p className="text-xl uppercase tracking-widest font-bold text-slate-400 mb-6">Approved & Industry Recognized By</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
           <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100">
             <div className="flex items-center gap-3 text-left">
@@ -124,10 +135,9 @@ export default function AboutUs() {
           
           {/* Asymmetric Image/Card Placement */}
           <div className="lg:col-span-5 relative">
-            <div className="absolute inset-0 bg-blue-600 rounded-3xl transform rotate-3 scale-102 opacity-10" />
             <div className="relative bg-gradient-to-b from-slate-800 to-slate-950 text-white rounded-3xl shadow-xl overflow-hidden aspect-[4/5] flex flex-col justify-between p-8 border border-slate-800">
               {/* Note: Drop real image asset URL in the background div below if preferred */}
-              <div className="absolute inset-0  mix-blend-overlay bg-cover bg-center" style={{ backgroundImage: `url('https://resilientinstitute.in/wp-content/uploads/2026/05/Chairman.png')` }} />
+              <div className="absolute inset-0  bg-cover bg-center" style={{ backgroundImage: `url('../Founder.png')` }} />
               
               <Quote className="w-12 h-12 text-blue-400 opacity-30 relative z-10" />
               
@@ -151,16 +161,16 @@ export default function AboutUs() {
 It gives me great pride and satisfaction to welcome you to Resilient Institute of Hydraulics, Jamshedpur — an Institution built on the strong foundation of vision, dedication, and a commitment to excellence in technical education. This organisation is geared to achieve the phenomenal growth and success attributed to providing solutions and ease of doing business to the customers.            </p>
             <p className="text-slate-600 text-md leading-relaxed">
                              When we established this Institute, our goal was clear: 
-                             <strong className="text-slate-900">“To create a platform where young minds could be empowered with knowledge, skills, and values to succeed in a competitive world”.
+                             <strong className="text-slate-900 text-justify">“To create a platform where young minds could be empowered with knowledge, skills, and values to succeed in a competitive world”.
                                </strong>
                              We envisioned an Institution that not only imparts quality education but also fosters innovation, creativity, and ethical responsibility. We focus on the growth of young minds of this nation towards a unique “Learn and Earn” experience.                                     .      Education, in my view, is the most powerful tool for transformation. At Resilient Institute of Hydraulics, we strive to go beyond conventional teaching by encouraging practical learning, industry exposure, and research-driven thinking. 
                               </p>
-                              <p>  Our aim is to produce not just technicians and professionals, but responsible citizens who contribute positively to society. With modern infrastructure, experienced faculty, and a learner-centric approach, we remain committed to maintaining the highest standards in education.</p>
+                              <p className=' text-justify'>  Our aim is to produce not just technicians and professionals, but responsible citizens who contribute positively to society. With modern infrastructure, experienced faculty, and a learner-centric approach, we remain committed to maintaining the highest standards in education.</p>
             
 
             
             <div className="bg-white p-4 rounded-xl border border-slate-200 inline-block text-xs font-medium text-slate-700">
-              💡 <span className="font-bold text-slate-900">Chairman's Creed:</span> Dream big, work hard, and uphold integrity, discipline, and perseverance.
+              💡 <span className="font-bold text-slate-900 text-justify">Chairman's Creed:</span> Dream big, work hard, and uphold integrity, discipline, and perseverance.
             </div>
           </div>
 
@@ -177,12 +187,12 @@ It gives me great pride and satisfaction to welcome you to Resilient Institute o
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Principal’s Message</h2>
             <div className="h-1 w-20 bg-emerald-600 rounded" />
             
-            <p className="text-slate-500 font-medium text-lg leading-relaxed pt-2">
+            <p className="text-slate-500 font-medium text-lg leading-relaxed pt-2 text-justify">
 Resilient Institute of Hydraulics is approved by Indian Iron & Steel Sector Skill Council (IISSSC) and recognized by Parker Hannifin, USA., Pioneer in the field of Hydraulics.       </p>
-            <p className="text-slate-600 text-md leading-relaxed">
+            <p className="text-slate-600 text-md leading-relaxed text-justify">
 These recognitions reflect our commitment to maintaining high standards of education, infrastructure, and academic delivery. At our Institute, we emphasize not only technical proficiency but also development of leadership qualities, communication skills, and a strong sense of responsibility. Through modern laboratories, experienced faculty, industry collaborations, and co-curricular activities, we ensure our students are well-prepared to face real-world challenges .
              </p>
-            <p className="text-slate-600 text-md leading-relaxed">
+            <p className="text-slate-600 text-md leading-relaxed text-justify">
 I encourage every student to take full advantage of the opportunities provided, stay curious, and work diligently towards achieving their goals. Together, let us build a future driven by knowledge, innovation, and integrity.
             </p>
 
@@ -204,12 +214,81 @@ I encourage every student to take full advantage of the opportunities provided, 
             <div className="absolute inset-0 bg-emerald-600 rounded-3xl transform -rotate-3 scale-102 opacity-10" />
             <div className="relative bg-gradient-to-b from-slate-800 to-slate-950 text-white rounded-3xl shadow-xl overflow-hidden aspect-[4/5] flex flex-col justify-between p-8 border border-slate-800">
               {/* Note: Drop real image asset URL in the background div below if preferred */}
-              <div className="absolute inset-0 opacity-40 mix-blend-overlay bg-cover bg-center" style={{ backgroundImage: `url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=600')` }} />
+              <div className="absolute inset-0 opacity-40 mix-blend-overlay bg-cover bg-center" />
               
               <Quote className="w-12 h-12 text-emerald-400 opacity-30 relative z-10" />
-              
+
+
+
+<div className="space-y-4 relative z-10">
+
+  <motion.div
+    className="flex items-center mt-10 gap-4"
+    initial={{ opacity: 0, x: -60 }}
+    whileInView={{ opacity: 1, x: 0 }}
+    transition={{ duration: 0.6 }}
+    viewport={{ once: true }}
+  >
+    <div className="w-10 h-10 rounded-full bg-[#0A2E73] flex items-center justify-center">
+      <IoSettingsSharp className="text-white text-lg" />
+    </div>
+
+    <h5 className="font-extrabold uppercase text-lg">
+      Industry Standard Equipment
+    </h5>
+  </motion.div>
+
+  <motion.div
+    className="flex items-center gap-4"
+    initial={{ opacity: 0, x: -60 }}
+    whileInView={{ opacity: 1, x: 0 }}
+    transition={{ duration: 0.6, delay: 0.2 }}
+    viewport={{ once: true }}
+  >
+    <div className="w-10 h-10 rounded-full bg-[#0A2E73] flex items-center justify-center">
+      <IoSchool className="text-white text-lg" />
+    </div>
+
+    <h5 className="font-extrabold uppercase text-lg">
+      Practical Learning
+    </h5>
+  </motion.div>
+
+  <motion.div
+    className="flex items-center gap-4"
+    initial={{ opacity: 0, x: -60 }}
+    whileInView={{ opacity: 1, x: 0 }}
+    transition={{ duration: 0.6, delay: 0.4 }}
+    viewport={{ once: true }}
+  >
+    <div className="w-10 h-10 rounded-full bg-[#0A2E73] flex items-center justify-center">
+      <IoBarChart className="text-white text-lg" />
+    </div>
+
+    <h5 className="font-extrabold uppercase text-lg">
+      Skill Development
+    </h5>
+  </motion.div>
+
+  <motion.div
+    className="flex items-center gap-4"
+    initial={{ opacity: 0, x: -60 }}
+    whileInView={{ opacity: 1, x: 0 }}
+    transition={{ duration: 0.6, delay: 0.6 }}
+    viewport={{ once: true }}
+  >
+    <div className="w-10 h-10 rounded-full bg-[#0A2E73] flex items-center justify-center">
+      <IoPeople className="text-white text-lg" />
+    </div>
+
+    <h5 className="font-extrabold uppercase text-lg">
+      Expert Guidance
+    </h5>
+  </motion.div>
+
+</div>
               <div className="relative z-10 mt-auto">
-                <h4 className="text-2xl font-bold tracking-tight">Mr. Purushottam Das Mundhra</h4>
+                <h4 className="text-2xl text-blue-300 font-bold tracking-tight">Mr. Purushottam Das Mundhra</h4>
                 <p className="text-emerald-400 text-xs font-semibold tracking-wider uppercase mt-1">Principal</p>
                 <div className="mt-4 pt-4 border-t border-slate-800 text-xs text-slate-400">
                   Resilient Institute of Hydraulics, Jamshedpur
@@ -225,10 +304,10 @@ I encourage every student to take full advantage of the opportunities provided, 
       <section className="bg-slate-900 text-white py-16 px-4 text-center relative overflow-hidden">
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 max-w-3xl mx-auto">
-          <h3 className="text-2xl sm:text-3xl font-bold">Shape a Brighter, More Progressive Future</h3>
-          <p className="text-slate-400 text-sm mt-3 max-w-xl mx-auto"> Join an institution dedicated to high standards of education, active industry pipelines, and immersive technical execution. </p>
+          <h3 className="text-2xl sm:text-3xl font-bold">JOIN NOW AND SHAPE YOUR FUTURE</h3>
+          <p className="text-slate-400 text-sm mt-3 max-w-xl mx-auto text-justify"> Join an institution dedicated to Hydarulic Training, active industry pipelines, and immersive technical execution. </p>
           <button className="mt-8 px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm rounded-xl inline-flex items-center gap-2 transition-colors shadow-lg">
-            Explore Programs <ExternalLink className="w-4 h-4" />
+            <a href='/Course'>Explore Programs</a> <ExternalLink className="w-4 h-4" />
           </button>
         </div>
       </section>

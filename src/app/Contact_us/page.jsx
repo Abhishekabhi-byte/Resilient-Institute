@@ -26,7 +26,7 @@ export default function ContactUs() {
   return (
     <div className="bg-white min-h-screen">
       {/* Hero Section */}
-      <section className="bg-blue-900 text-white py-24 px-6">
+      <section className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white lg:pt-40  py-24 px-6">
         <div className="max-w-6xl mx-auto text-center">
           <span className="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full text-sm">
             <Building2 className="w-4 h-4" />
@@ -73,7 +73,7 @@ export default function ContactUs() {
                     <br />
                     Adityapur Industrial Area,
                     <br />
-                    Jamshedpur - 832108
+                   Gamharia, Jamshedpur - 832108
                   </p>
                 </div>
               </div>
@@ -105,7 +105,7 @@ export default function ContactUs() {
                     Email
                   </h3>
                   <p className="text-sm text-gray-600 mt-1">
-                    info@resilientinstitute.in
+                    resilient.institute@resilientts.in
                   </p>
                 </div>
               </div>
@@ -174,11 +174,11 @@ export default function ContactUs() {
                 />
 
                 <select className="w-full border rounded-lg p-3 outline-none focus:border-blue-600">
-                  <option>Select Inquiry Type</option>
+                  <option>Select Enquiry Type</option>
                   <option>Admission</option>
                   <option>Corporate Training</option>
                   <option>Placement Support</option>
-                  <option>General Inquiry</option>
+                  <option>General Enquiry</option>
                 </select>
 
                 <textarea
@@ -225,7 +225,7 @@ export default function ContactUs() {
               height="100%"
               loading="lazy"
               allowFullScreen
-              src="https://www.google.com/maps?q=Adityapur+Industrial+Area+Jamshedpur&output=embed"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3677.850102043754!2d86.10319217509738!3d22.808017579324673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f5e51ad5c637b7%3A0xd3fd7434cd7737ff!2sResilient%20Institute%20of%20Hydraulics!5e0!3m2!1sen!2sin!4v1786168455624!5m2!1sen!2sin"
             />
           </div>
         </div>

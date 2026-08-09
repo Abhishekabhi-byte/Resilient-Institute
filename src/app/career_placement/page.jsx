@@ -1,3 +1,4 @@
+"use client";
 import React from 'react';
 import { 
   Compass, 
@@ -6,7 +7,13 @@ import {
   Users, 
   Laptop, 
   ArrowUpRight, 
-  GraduationCap 
+  GraduationCap,
+  Building2,
+  Factory,
+  Shield,
+  Truck,
+  Hammer,
+  Cog
 } from 'lucide-react';
 
 export default function CareerSupport() {
@@ -34,13 +41,26 @@ export default function CareerSupport() {
       title: "Employer Connections & Networking",
       description: "Tap into an expansive ecosystem of career fairs, corporate campus visits, and a dedicated alumni mentoring network.",
       impact: "Build vital industry relationships before graduation"
-    },
-    {
-      icon: <Laptop className="w-6 h-6 text-blue-600" />,
-      title: "24/7 Digital Access via RIH Connect",
-      description: "Our modern online platform allows you to search job boards, schedule coaching, and access resources seamlessly anytime, anywhere.",
-      impact: "Flexible, continuous career preparation"
     }
+  ];
+
+  // Partner logos data
+  const partners = [
+    { logo: "/Jindal-Steel-Logo-client.avif" },
+    { logo: "/Sail-client.png" },
+    { logo: "/tata-steel.jpg" },
+    { logo: "/Aditya-birla.jpeg" },
+    { logo: "/Tata_motor-client.png" },
+    { logo: "/HP-client.jpg" },
+    { logo: "/mahindra-rise.png" },
+    { logo: "/fpsi.png" },
+    { logo: "/Tata-hitachi.png" },
+    { logo: "/Epiroc.png" },
+    { logo: "/shree_cement-client.jpeg" },
+    { logo: "/jcb.png" },
+    { logo: "/Indian_rail-client.jpeg" },
+    { logo: "/jsw-client.png" },
+    { logo: "/godrej.png" },
   ];
 
   return (
@@ -53,10 +73,10 @@ export default function CareerSupport() {
           <span className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-6">
             <GraduationCap className="w-3.5 h-3.5" /> Beyond the Classroom
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight max-w-3xl mx-auto leading-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-5xl font-extrabold tracking-tight max-w-3xl mx-auto leading-tight">
             Career Planning & Placement Support
           </h1>
-          <p className="mt-6 text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="mt-6 text-lg sm:text-lg text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
             At the <span className="text-white font-semibold">Resilient Institute of Hydraulics (RIH)</span>, career placement services are seamlessly woven into your student journey from day one.
           </p>
         </div>
@@ -65,8 +85,8 @@ export default function CareerSupport() {
       {/* Core Philosophy Blockquote */}
       <section className="max-w-4xl mx-auto -mt-10 px-4 sm:px-6 relative z-10">
         <div className="bg-white rounded-2xl shadow-xl p-8 sm:p-10 border border-slate-100 ring-1 ring-slate-900/5">
-          <blockquote className="text-lg sm:text-xl font-medium text-slate-800 text-center italic leading-relaxed">
-            “Choosing an institution isn’t just about what happens in the classroom—it’s also about how well that institution prepares students for life after graduation. RIH Connect ensures you are not just preparing to graduate, but preparing for a meaningful career.”
+          <blockquote className="text-lg sm:text-lg font-medium text-slate-800 text-center italic leading-relaxed">
+            “Choosing an institution isn't just about what happens in the classroom—it's also about how well that institution prepares students for life after graduation. RIH Connect ensures you are not just preparing to graduate, but preparing for a meaningful career.”
           </blockquote>
         </div>
       </section>
@@ -80,11 +100,11 @@ export default function CareerSupport() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4">
           {pillars.map((pillar, index) => (
             <div 
               key={index} 
-              className="bg-white rounded-xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
+              className="bg-white rounded-xl p-6 border border-slate-100 shadow-sm hover:shadow-[0_10px_30px_rgba(37,99,235,0.25)] hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between group"
             >
               <div>
                 <div className="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center mb-5 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
@@ -103,31 +123,40 @@ export default function CareerSupport() {
         </div>
       </section>
 
-      {/* Desktop Responsive Data Table */}
-      <section className="max-w-6xl mx-auto pb-20 px-4 sm:px-6 lg:px-8 hidden md:block">
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
-          <div className="p-6 bg-slate-900 text-white">
-            <h3 className="text-lg font-bold">Quick Evaluation Checklist</h3>
-            <p className="text-xs text-slate-400 mt-1">What to look for when evaluating your future career placement options.</p>
+      {/* PARTNER LOGOS SECTION - Only Logos with Blue Hover Shadow, No Overlay */}
+      <section className="max-w-6xl mx-auto pb-16 px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div className="p-6 bg-gradient-to-r from-slate-900 to-slate-800 text-white">
+            <div className="flex items-center gap-3">
+              <Building2 className="w-6 h-6 text-blue-400" />
+              <div>
+                <h3 className="text-lg font-bold">Past Trainings Conducted By Our Faculty At</h3>
+                <p className="text-xs text-slate-400 mt-0.5">Our faculty has trained professionals at these leading organizations</p>
+              </div>
+            </div>
           </div>
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase tracking-wider">
-                <th className="px-6 py-4">Core Service</th>
-                <th className="px-6 py-4">What RIH Delivers</th>
-                <th className="px-6 py-4 text-right">Actionable Goal</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200 text-sm text-slate-600">
-              {pillars.slice(0, 4).map((pillar, idx) => (
-                <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                  <td className="px-6 py-4 font-semibold text-slate-900">{pillar.title.split(' & ')[0]}</td>
-                  <td className="px-6 py-4 max-w-sm">{pillar.description}</td>
-                  <td className="px-6 py-4 text-right text-blue-600 font-medium">{pillar.impact}</td>
-                </tr>
+          
+          <div className="p-6 sm:p-8">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+              {partners.map((partner, idx) => (
+                <div 
+                  key={idx}
+                  className="bg-white rounded-xl p-6 flex items-center justify-center border border-slate-200 hover:border-blue-400 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(37,99,235,0.35)] hover:-translate-y-1.5 group min-h-[120px]"
+                >
+                  <div className="w-full h-20 flex items-center justify-center">
+                    <img 
+                      src={partner.logo} 
+                      alt="Partner logo"
+                      className="max-h-16 max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                      }}
+                    />
+                  </div>
+                </div>
               ))}
-            </tbody>
-          </table>
+            </div>
+          </div>
         </div>
       </section>
 

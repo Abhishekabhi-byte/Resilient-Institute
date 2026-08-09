@@ -2,6 +2,7 @@
 
 import Footer from "./components/footer";
 import Header from "./components/header";
+import ConditionalFooter from "./Condentionalfooter";
 import "./globals.css";
 
 
@@ -23,7 +24,8 @@ export default function RootLayout({ children }) {
         {children}
 
         
-        <Footer/>
+       
+        <ConditionalFooter/>
       </body>
     </html>
   );
