@@ -196,77 +196,80 @@ export default function page() {
   return (
     <div className="bg-[#f8fafc] text-slate-900 min-h-screen  font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
 
-      {/* 1. HERO SLIDER SECTION */}
-      <section className="relative h-[90vh] min-h-[20px] bg-slate-150 text-white overflow-hidden">
-        {heroSlides.map((slide, idx) => (
-          <div
-            key={idx}
-            className={`absolute inset-0 transition-all duration-1000 ease-in-out ${idx === currentSlide ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-105 z-0 pointer-events-none'}`}
-          >
-            {/* Dynamic Background Image Layer */}
-            <div
-              className="absolute inset-0 bg-cover bg-center transition-transform duration-[7000ms] ease-out"
-              style={{
-                backgroundImage: `linear-gradient(to right, rgba(8, 15, 30, 0.95) 15%, rgba(7, 0, 23, 0.3)), url('${slide.image}')`
-              }}
-            />
+   {/* 1. HERO SLIDER SECTION */}
+<section className="relative h-[90vh] min-h-[20px] bg-slate-150 text-white overflow-hidden">
+  {heroSlides.map((slide, idx) => (
+    <div
+      key={idx}
+      className={`absolute inset-0 transition-all duration-1000 ease-in-out ${idx === currentSlide ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-105 z-0 pointer-events-none'}`}
+    >
+      {/* Dynamic Background Image Layer - FIXED */}
+      <div
+        className="absolute inset-0 bg-cover bg-center transition-transform duration-[7000ms] ease-out"
+        style={{
+          backgroundImage: `url('${slide.image}')`,
+          backgroundColor: '#343537', // Fallback color
+          backgroundBlendMode: 'overlay', // This creates a subtle dark overlay
+        }}
+      />
 
-            {/* Slide Content Alignment */}
-            <div className="relative max-w-7xl mx-auto h-full flex items-center px-4 sm:px-6 lg:px-8">
-              <div className="max-w-3xl space-y-6">
+      {/* Dark overlay with less opacity on left side */}
+<div className="absolute inset-0 bg-gradient-to-r from-[#0a1628]/40 via-[#0a1628]/20 to-transparent" />
 
 
-                <h1 className="text-4xl sm:text-6xl lg:text-6xl font-black tracking-tight leading-[1.1] text-white">
-                  {slide.title} <br />
-                  <span className="bg-gradient-to-r from-blue-400 via-indigo-400 to-sky-400 bg-clip-text text-transparent">
-                    {slide.highlight}
-                  </span>
-                </h1>
+      {/* Slide Content Alignment */}
+      <div className="relative max-w-7xl mx-auto h-full flex items-center px-4 sm:px-6 lg:px-8 z-20">
+        <div className="max-w-3xl space-y-6">
+          <h1 className="text-4xl sm:text-6xl lg:text-6xl font-black tracking-tight leading-[1.1] text-white">
+            {slide.title} <br />
+            <span className="bg-gradient-to-r from-blue-400 via-indigo-400 to-sky-400 bg-clip-text text-transparent">
+              {slide.highlight}
+            </span>
+          </h1>
 
-                <p className="max-w-2xl text-slate-300 text-base sm:text-lg font-light leading-relaxed">
-                  {slide.description}
-                </p>
+          <p className="max-w-2xl text-slate-300 text-base sm:text-lg font-light leading-relaxed">
+            {slide.description}
+          </p>
 
-                <div className="pt-6 flex flex-col sm:flex-row gap-4">
-                  <a href="Contact_us" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-xl shadow-blue-900/30 transition-all hover:-translate-y-0.5">
-                    Enroll Instantly <ArrowRight className="w-4 h-4" />
-                  </a>
-
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
-
-        {/* Premium Slider Navigation Array Controls */}
-        <div className="absolute bottom-10 left-0 right-0 z-20 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto flex justify-between items-center">
-
-            {/* Status Indicator Bullets */}
-            <div className="flex gap-3">
-              {heroSlides.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setCurrentSlide(idx)}
-                  className={`h-2 rounded-full transition-all duration-500 ${idx === currentSlide ? 'w-12 bg-blue-500' : 'w-2 bg-white/20 hover:bg-white/40'}`}
-                  aria-label={`Go to slide ${idx + 1}`}
-                />
-              ))}
-            </div>
-
-            {/* Directional Navigation Controls */}
-            <div className="flex gap-3">
-              <button onClick={prevSlide} className="p-3 rounded-xl bg-slate-900/60 text-white hover:bg-blue-600 transition-all border border-white/10 backdrop-blur-md group">
-                <ChevronLeft className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" />
-              </button>
-              <button onClick={nextSlide} className="p-3 rounded-xl bg-slate-900/60 text-white hover:bg-blue-600 transition-all border border-white/10 backdrop-blur-md group">
-                <ChevronRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
-              </button>
-            </div>
-
+          <div className="pt-6 flex flex-col sm:flex-row gap-4">
+            <a href="Contact_us" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-xl shadow-blue-900/30 transition-all hover:-translate-y-0.5">
+              Enroll Instantly <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
-      </section>
+      </div>
+    </div>
+  ))}
+
+  {/* Premium Slider Navigation Array Controls */}
+  <div className="absolute bottom-10 left-0 right-0 z-30 px-4 sm:px-6 lg:px-8">
+    <div className="max-w-7xl mx-auto flex justify-between items-center">
+
+      {/* Status Indicator Bullets */}
+      <div className="flex gap-3">
+        {heroSlides.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => setCurrentSlide(idx)}
+            className={`h-2 rounded-full transition-all duration-500 ${idx === currentSlide ? 'w-12 bg-blue-500' : 'w-2 bg-white/20 hover:bg-white/40'}`}
+            aria-label={`Go to slide ${idx + 1}`}
+          />
+        ))}
+      </div>
+
+      {/* Directional Navigation Controls */}
+      <div className="flex gap-3">
+        <button onClick={prevSlide} className="p-3 rounded-xl bg-slate-900/60 text-white hover:bg-blue-600 transition-all border border-white/10 backdrop-blur-md group">
+          <ChevronLeft className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" />
+        </button>
+        <button onClick={nextSlide} className="p-3 rounded-xl bg-slate-900/60 text-white hover:bg-blue-600 transition-all border border-white/10 backdrop-blur-md group">
+          <ChevronRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 
 
