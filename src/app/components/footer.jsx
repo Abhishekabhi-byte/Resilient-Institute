@@ -24,7 +24,6 @@ function Footer() {
 
   // Navigation items matching Header
   const navItems = [
-    { name: "Home", path: "/" },
     { name: "About", path: "/About_us" },
     { name: "Accreditations & Affiliation", path: "/Accreditations_affiliation" },
     { name: "Career Placement", path: "/career_placement" },
@@ -62,8 +61,8 @@ function Footer() {
 
           {/* QUICK LINKS - Matching Header Navigation */}
           <div>
-            <h3 className="font-semibold text-lg mb-4 text-blue-400">Quick Links</h3>
-            <ul className="space-y-2.5 text-gray-300">
+            <h3 className="font-semibold text-lg mb-4 text-center text-blue-400">Quick Links</h3>
+            <ul className="space-y-2.5 text-center text-gray-300">
               {navItems.map((item, index) => (
                 <li key={index}>
                   <Link 
@@ -83,15 +82,19 @@ function Footer() {
             <ul className="space-y-3.5 text-gray-300">
               <li className="flex items-start gap-3">
                 <FaPhoneAlt className="text-blue-400 mt-1 flex-shrink-0" />
-                <span>+971 4 244 3933</span>
+               <a href='tel:+919155042902' > <span>+91 9155042902
+                  <br />
++91 9155094902</span></a>
               </li>
               <li className="flex items-start gap-3">
                 <FaEnvelope className="text-blue-400 mt-1 flex-shrink-0" />
-                <span className="break-all">info@abhiifd.net</span>
+                <span className="break-all"><a href="mailto:resilient.institute@resilientts.in">resilient.institute@resilientts.in</a></span>
               </li>
               <li className="flex items-start gap-3">
-                <FaMapMarkerAlt className="text-blue-400 mt-1 flex-shrink-0" />
-                <span>Head Office: Lorem ipsum, dolor corrupti, elit illum voluptatibus.</span>
+                <FaMapMarkerAlt className="text-blue-400 mt-1 text-justify flex-shrink-0" />
+                <span>Head Office: Plot No. M50 (P), Phase IV,
+Adityapur Industrial Area,
+Gamharia, Jamshedpur - 832108</span>
               </li>
             </ul>
           </div>
