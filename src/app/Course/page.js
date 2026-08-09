@@ -1,5 +1,5 @@
 "use client";
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   Award, 
   Users, 
@@ -30,10 +30,15 @@ import {
   Droplet,
   Gauge,
   Settings,
-  Toolbox
+  Toolbox,
+  Plus,
+  Minus
 } from 'lucide-react';
 
 export default function HydraulicTechnicianCourse() {
+  // State for FAQ accordion
+  const [openFaq, setOpenFaq] = useState(null);
+
   // Course details from the image
   const courseDetails = {
     title: "One-Year Certificate Course in Hydraulic Technician",
@@ -92,12 +97,56 @@ export default function HydraulicTechnicianCourse() {
     "Manufacturing Plant Technician"
   ];
 
+  // FAQ Data - Selected questions from the image
+  const faqs = [
+    {
+      id: 1,
+      question: "Is industrial safety included?",
+      answer: "Yes, Safety is an essential part of the course and includes hydraulic safety, lockout/tagout procedures, pressure hazards, personal protective equipment (PPE), and safe maintenance practices."
+    },
+    {
+      id: 2,
+      question: "Does the institute provide placement assistance?",
+      answer: "Yes, institutes provide placement assistance through industry partnerships, interview preparation, and employer referrals."
+    },
+    {
+      id: 3,
+      question: "Which industries hire Hydraulic Technicians?",
+      answer: "Hydraulic Technicians are employed in industries such as: 1. Construction 2. Mining 3. Manufacturing 4. Oil & Gas 5. Steel plants 6. Cement plants 7. Agriculture 8. Marine 9. Heavy equipment maintenance 10. Material handling and logistics."
+    },
+    {
+      id: 4,
+      question: "What job roles can I apply for after completing the course?",
+      answer: "Candidates may apply for positions including: 1. Hydraulic Technician 2. Maintenance Technician 3. Field Service Technician 4. Hydraulic Assembly Technician 5. Plant Maintenance Technician 6. Heavy Equipment Technician 7. Service Engineer (Entry Level)."
+    },
+    {
+      id: 5,
+      question: "Will I learn hydraulic troubleshooting?",
+      answer: "Yes, Troubleshooting is a major component of the course, covering leak detection, pressure issues, valve failures, pump faults, actuator problems, and systematic fault diagnosis."
+    },
+    {
+      id: 6,
+      question: "Are assessments conducted during the course?",
+      answer: "Yes, Students are evaluated through written tests, practical assessments, assignments, and final examinations."
+    },
+    {
+      id: 7,
+      question: "Can working professionals join this course?",
+      answer: "Yes, Many institutes welcome working professionals who wish to upgrade their skills or transition into hydraulic maintenance roles."
+    },
+    {
+      id: 8,
+      question: "Why should I choose this one-year Hydraulic Technician course?",
+      answer: "This course combines theoretical knowledge with extensive practical training, helping students develop the skills needed to install, maintain, troubleshoot, and repair hydraulic systems used across multiple industries. Candidates are prepared for careers in sectors where hydraulic expertise is in demand."
+    }
+  ];
+
   // Success metrics
   const metrics = [
-    { value: "100%", label: "Practical Training" },
-    { value: "100%", label: "Placement Assistance" },
-    { value: "50+", label: "Industry Partners" },
-    { value: "4.8/5", label: "Student Rating" }
+  { value: "100%", label: "Hands-On Training" },
+{ value: "Career", label: "Ready Training" },
+{ value: "1:1", label: "Practical Guidance" },
+{ value: "Job-Ready", label: "Skill Development" },
   ];
 
   return (
@@ -137,7 +186,7 @@ export default function HydraulicTechnicianCourse() {
               {/* CTA Buttons */}
               <div className="mt-8 flex flex-wrap gap-4">
                 <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3.5 rounded-xl transition-all duration-300 inline-flex items-center gap-2 shadow-lg shadow-blue-600/30 hover:shadow-blue-600/50">
-                <a href='/Signup'>Apply Now</a>  <ArrowRight className="w-4 h-4" />
+                  <a href='/Signup'>Apply Now</a>  <ArrowRight className="w-4 h-4" />
                 </button>
                 <button className="bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white font-semibold px-8 py-3.5 rounded-xl transition-all duration-300 inline-flex items-center gap-2 border border-white/20">
                   <PlayCircle className="w-4 h-4" /> <a href= '/Resilient Institute Information Brochure.pdf'> Download Brochure</a>
@@ -167,20 +216,20 @@ export default function HydraulicTechnicianCourse() {
         </div>
 
         {/* Decorative Wave */}
-      <div className="relative mt-[-70px] leading-[0]">
-  <svg
-    viewBox="0 0 1440 120"
-    fill="none"
-    xmlns=""
-    className="w-full block"
-  >
-    <path
-      d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 70C840 80 960 100 1080 105C1200 110 1320 110 1380 110L1440 110V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z"
-      fill="#F8FAFC"
-      stroke="none"
-    />
-  </svg>
-</div>
+        <div className="relative mt-[-70px] leading-[0]">
+          <svg
+            viewBox="0 0 1440 120"
+            fill="none"
+            xmlns=""
+            className="w-full block"
+          >
+            <path
+              d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 70C840 80 960 100 1080 105C1200 110 1320 110 1380 110L1440 110V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z"
+              fill="#F8FAFC"
+              stroke="none"
+            />
+          </svg>
+        </div>
       </section>
 
       {/* Why Choose Us Section */}
@@ -236,7 +285,7 @@ export default function HydraulicTechnicianCourse() {
       {/* Course Highlights Section */}
       <section className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-slate-900  tracking-tight">Course Highlights</h2>
+          <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Course Highlights</h2>
           <p className="mt-2 text-slate-600">Everything you need to know about our comprehensive training program</p>
         </div>
 
@@ -262,7 +311,7 @@ export default function HydraulicTechnicianCourse() {
       <section className="bg-gradient-to-br from-slate-900 to-slate-800 text-white py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl text-blue-800 font-bold tracking-tight">Work Opportunities In</h2>
+            <h2 className="text-3xl text-blue-400 font-bold tracking-tight">Work Opportunities In</h2>
             <p className="mt-2 text-slate-300">Diverse industries where our graduates are making an impact</p>
           </div>
 
@@ -307,6 +356,67 @@ export default function HydraulicTechnicianCourse() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* FAQ Section - Replaces the CTA Section */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold text-slate-900 tracking-tight">
+            Frequently Asked <span className="text-blue-600">Questions</span>
+          </h2>
+          <p className="mt-2 text-slate-600">Find answers to common questions about our Hydraulic Technician course</p>
+        </div>
+
+        <div className="space-y-4">
+          {faqs.map((faq) => (
+            <div 
+              key={faq.id}
+              className={`bg-white border rounded-2xl overflow-hidden transition-all duration-300 ${
+                openFaq === faq.id ? 'border-blue-500 shadow-lg shadow-blue-100' : 'border-slate-200 hover:border-slate-300'
+              }`}
+            >
+              <button
+                onClick={() => setOpenFaq(openFaq === faq.id ? null : faq.id)}
+                className="w-full p-5 text-left flex justify-between items-center group"
+              >
+                <div className="flex items-start gap-3">
+                  <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full mt-0.5 flex-shrink-0">
+                    Q.{faq.id}
+                  </span>
+                  <span className={`text-sm sm:text-base font-bold text-slate-900 ${
+                    openFaq === faq.id ? 'text-blue-700' : 'group-hover:text-blue-600'
+                  } transition-colors`}>
+                    {faq.question}
+                  </span>
+                </div>
+                <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
+                  openFaq === faq.id ? 'bg-blue-50 text-blue-600' : 'bg-slate-50 text-slate-400'
+                }`}>
+                  {openFaq === faq.id ? (
+                    <Minus className="w-4 h-4" />
+                  ) : (
+                    <Plus className="w-4 h-4" />
+                  )}
+                </div>
+              </button>
+
+              <div className={`transition-all duration-500 ease-in-out overflow-hidden ${
+                openFaq === faq.id ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+              }`}>
+                <div className="px-5 pb-5 pt-1 border-t border-slate-100">
+                  <div className="flex items-start gap-3">
+                    <span className="text-xs font-bold text-green-600 bg-green-50 px-2.5 py-1 rounded-full mt-0.5 flex-shrink-0">
+                      Ans.
+                    </span>
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
