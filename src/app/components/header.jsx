@@ -4,21 +4,78 @@ import React, { useEffect, useState } from 'react';
 import { RxCross2 } from "react-icons/rx";
 import { IoMenu } from "react-icons/io5";
 import { FaUserCircle } from "react-icons/fa";
+import { usePathname, useRouter } from 'next/navigation';
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userData, setUserData] = useState(null);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
 
-  // Check authentication status on mount
+  // ✅ Set mounted state to true after component mounts
   useEffect(() => {
-    const token = localStorage.getItem('authToken');
-    const user = localStorage.getItem('userData');
-    if (token && user) {
-      setIsAuthenticated(true);
-      setUserData(JSON.parse(user));
+    setIsMounted(true);
+  }, []);
+
+  // ✅ Function to load user data from localStorage
+  const loadUserData = () => {
+    if (typeof window !== 'undefined') {
+      const user = localStorage.getItem('userData');
+      if (user) {
+        setIsAuthenticated(true);
+        setUserData(JSON.parse(user));
+        
+        // Check if we need to auto-open the dropdown
+        const shouldOpenDropdown = localStorage.getItem('openProfileDropdown');
+        if (shouldOpenDropdown === 'true') {
+          setIsDropdownOpen(true);
+          // Remove the flag after opening
+          localStorage.removeItem('openProfileDropdown');
+          
+          // Auto-close after 5 seconds
+          setTimeout(() => {
+            setIsDropdownOpen(false);
+          }, 5000);
+        }
+        return true;
+      } else {
+        setIsAuthenticated(false);
+        setUserData(null);
+        return false;
+      }
     }
+    return false;
+  };
+
+  // ✅ Check authentication status on mount AND listen for changes
+  useEffect(() => {
+    // Initial load
+    loadUserData();
+
+    // ✅ Listen for auth state changes (from login/signup)
+    const handleAuthChange = () => {
+      loadUserData();
+    };
+
+    window.addEventListener('authStateChange', handleAuthChange);
+
+    // ✅ Also listen for storage changes (for multi-tab support)
+    const handleStorageChange = (e) => {
+      if (e.key === 'userData' || e.key === 'authToken') {
+        loadUserData();
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+
+    return () => {
+      window.removeEventListener('authStateChange', handleAuthChange);
+      window.removeEventListener('storage', handleStorageChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -27,33 +84,33 @@ function Header() {
     };
 
     window.addEventListener("scroll", handleScroll);
-
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (isDropdownOpen) {
+        // Check if click is inside dropdown
+        const dropdown = document.querySelector('.dropdown-menu');
+        const button = document.querySelector('.dropdown-button');
+        if (dropdown && !dropdown.contains(event.target) && button && !button.contains(event.target)) {
+          setIsDropdownOpen(false);
+        }
+      }
+    };
+
+    document.addEventListener('click', handleClickOutside);
+    return () => document.removeEventListener('click', handleClickOutside);
+  }, [isDropdownOpen]);
 
   // Handle Apply Now click
   const handleApplyNow = () => {
     setIsOpen(false);
-    
-    // Check if user is authenticated
     if (isAuthenticated) {
-      // If authenticated, scroll to registration form
-      const registrationSection = document.getElementById('registration-form');
-      if (registrationSection) {
-        registrationSection.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        // If registration form not on page, navigate to apply page
-        window.location.href = '/apply_now';
-      }
+      router.push('/Apply_now');
     } else {
-      // If not authenticated, scroll to signup section
-      const signupSection = document.getElementById('signup-section');
-      if (signupSection) {
-        signupSection.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        // If signup form not on page, navigate to signup page
-        window.location.href = '/Signup';
-      }
+      router.push('/Signup');
     }
   };
 
@@ -61,20 +118,44 @@ function Header() {
   const handleSignup = () => {
     setIsOpen(false);
     if (isAuthenticated) {
-      // If already logged in, show user profile or dashboard
-      window.location.href = '/dashboard';
+      router.push('/profile');
     } else {
-      window.location.href = '/Signup';
+      router.push('/Signup');
     }
   };
 
   // Handle Logout
   const handleLogout = () => {
-    localStorage.removeItem('authToken');
-    localStorage.removeItem('userData');
-    setIsAuthenticated(false);
-    setUserData(null);
-    window.location.href = '/';
+    if (confirm('Are you sure you want to logout?')) {
+      localStorage.removeItem('userData');
+      localStorage.removeItem('authToken');
+      localStorage.removeItem('openProfileDropdown');
+      setIsAuthenticated(false);
+      setUserData(null);
+      setIsDropdownOpen(false);
+      // ✅ Dispatch event to notify other components
+      window.dispatchEvent(new Event('authStateChange'));
+      router.push('/');
+    }
+  };
+
+  // Handle Profile click
+  const handleProfileClick = () => {
+    setIsDropdownOpen(false);
+    router.push('/profile');
+  };
+
+  // Toggle dropdown
+  const toggleDropdown = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  // Check if a path is active
+  const isActive = (path) => {
+    if (path === '/') {
+      return pathname === '/';
+    }
+    return pathname?.startsWith(path);
   };
 
   // Navigation items
@@ -96,6 +177,54 @@ function Header() {
     { name: "Enquiry", path: "/Contact_us" },
   ];
 
+  // ✅ Don't render anything on the server to prevent hydration mismatch
+  if (!isMounted) {
+    return (
+      <header className="fixed top-0 left-0 z-50 w-full transition-all duration-300 bg-transparent">
+        <div className="mx-auto flex h-16 sm:h-18 md:h-20 max-w-7xl items-center justify-between px-3 sm:px-4 md:px-6 lg:px-8">
+          <div className="flex items-center gap-2 sm:gap-3 cursor-pointer flex-shrink-0">
+            <img
+              src="/Resilient-logo.png"
+              alt="logo"
+              className="h-10 w-full sm:h-12 sm:w-full md:h-14 md:w-full object-cover shadow-md rounded-lg"
+            />
+          </div>
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-8">
+            {navItems.map((item, i) => (
+              <span key={i} className="text-xs xl:text-sm font-medium text-white whitespace-nowrap">
+                {item.name}
+              </span>
+            ))}
+            <div className="flex items-center gap-2 xl:gap-3">
+              <span className="flex items-center gap-1.5 xl:gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-3 xl:px-5 py-2 xl:py-2.5 text-xs xl:text-sm font-semibold text-white shadow-lg">
+                <FaUserCircle className="text-base xl:text-xl" />
+                <span>Signup</span>
+              </span>
+              <span className="rounded-full bg-gradient-to-r from-green-500 to-emerald-600 px-3 xl:px-5 py-2 xl:py-2.5 text-xs xl:text-sm font-semibold text-white shadow-lg">
+                Apply Now
+              </span>
+            </div>
+          </nav>
+          <nav className="hidden md:flex lg:hidden items-center gap-3 xl:gap-4">
+            {navItems.slice(0, 3).map((item, i) => (
+              <span key={i} className="text-xs font-medium text-white whitespace-nowrap">
+                {item.name}
+              </span>
+            ))}
+            <div className="flex items-center gap-2">
+              <span className="rounded-full bg-gradient-to-r from-green-500 to-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-lg">
+                Apply
+              </span>
+            </div>
+          </nav>
+          <span className="text-2xl sm:text-3xl transition md:hidden text-white">
+            <IoMenu />
+          </span>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <>
       {/* HEADER */}
@@ -108,48 +237,110 @@ function Header() {
       >
         <div className="mx-auto flex h-16 sm:h-18 md:h-20 max-w-7xl items-center justify-between px-3 sm:px-4 md:px-6 lg:px-8">
 
-          {/* LOGO - Square */}
+          {/* LOGO */}
           <div className="flex items-center gap-2 sm:gap-3 cursor-pointer flex-shrink-0">
             <img
               src="/Resilient-logo.png"
               alt="logo"
               className="h-10 w-full sm:h-12 sm:w-full md:h-14 md:w-full object-cover shadow-md rounded-lg"
+              onClick={() => router.push('/')}
             />
           </div>
 
           {/* DESKTOP NAV */}
           <nav className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-8">
-            {navItems.map((item, i) => (
-              <a
-                key={i}
-                href={item.path}
-                className={`group relative text-xs xl:text-sm font-medium transition whitespace-nowrap ${
-                  scrolled
-                    ? "text-slate-700 hover:text-blue-600"
-                    : "text-white hover:text-blue-300"
-                }`}
-              >
-                {item.name}
-                <span className="absolute -bottom-1 left-0 h-[2px] w-0 rounded-full bg-blue-500 transition-all duration-300 group-hover:w-full" />
-              </a>
-            ))}
+            {navItems.map((item, i) => {
+              const active = isActive(item.path);
+              return (
+                <a
+                  key={i}
+                  href={item.path}
+                  className={`group relative text-xs xl:text-sm font-medium transition whitespace-nowrap ${
+                    active 
+                      ? "text-blue-600" 
+                      : scrolled
+                        ? "text-slate-700 hover:text-blue-600"
+                        : "text-white hover:text-blue-300"
+                  }`}
+                >
+                  {item.name}
+                  <span 
+                    className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-blue-500 transition-all duration-300 ${
+                      active ? "w-full" : "w-0 group-hover:w-full"
+                    }`} 
+                  />
+                </a>
+              );
+            })}
 
             <div className="flex items-center gap-2 xl:gap-3">
               {isAuthenticated ? (
-                // Show user info when logged in
-                <div className="flex items-center gap-2">
-                  <div className="flex items-center gap-1.5 bg-blue-50 px-3 py-1.5 rounded-full">
-                    <FaUserCircle className="text-blue-600 text-lg" />
-                    <span className="text-sm font-medium text-gray-700">
-                      {userData?.name || userData?.email}
-                    </span>
-                  </div>
+                // User Profile Dropdown
+                <div className="relative">
                   <button
-                    onClick={handleLogout}
-                    className="rounded-full bg-red-500 px-3 py-1.5 text-xs font-semibold text-white shadow-lg transition hover:scale-105 hover:shadow-red-500/30"
+                    onClick={toggleDropdown}
+                    className="dropdown-button flex items-center gap-2 focus:outline-none"
                   >
-                    Logout
+                    <div className="flex items-center gap-1.5 bg-blue-50 px-3 py-1.5 rounded-full hover:bg-blue-100 transition-colors">
+                      <div className="w-7 h-7 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 flex items-center justify-center text-white font-semibold text-xs">
+                        {userData?.name ? userData.name.charAt(0).toUpperCase() : 'U'}
+                      </div>
+                      <span className="text-sm font-medium text-gray-700">
+                        {userData?.name?.split(' ')[0] || 'User'}
+                      </span>
+                      <svg
+                        className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
+                          isDropdownOpen ? 'rotate-180' : ''
+                        }`}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
                   </button>
+
+                  {/* Dropdown Menu */}
+                  {isDropdownOpen && (
+                    <div className="dropdown-menu absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-100 py-1 z-50 animate-slideDown">
+                      {/* User Info */}
+                      <div className="px-4 py-3 border-b border-gray-100">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 flex items-center justify-center text-white font-semibold text-sm">
+                            {userData?.name ? userData.name.charAt(0).toUpperCase() : 'U'}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-semibold text-gray-900 truncate">
+                              {userData?.name || 'User'}
+                            </p>
+                            <p className="text-xs text-gray-500 truncate">
+                              {userData?.email || 'user@example.com'}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Menu Items */}
+                      <button
+                        onClick={handleProfileClick}
+                        className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                      >
+                        <FaUserCircle className="w-4 h-4" />
+                        <span>My Profile</span>
+                      </button>
+
+                      <button
+                        onClick={handleLogout}
+                        className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors border-t border-gray-100"
+                      >
+                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                        <span>Logout</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
               ) : (
                 // Show Signup button when not logged in
@@ -172,22 +363,31 @@ function Header() {
             </div>
           </nav>
 
-          {/* TABLET NAV (Medium screens) */}
+          {/* TABLET NAV */}
           <nav className="hidden md:flex lg:hidden items-center gap-3 xl:gap-4">
-            {navItems.slice(0, 3).map((item, i) => (
-              <a
-                key={i}
-                href={item.path}
-                className={`group relative text-xs font-medium transition whitespace-nowrap ${
-                  scrolled
-                    ? "text-slate-700 hover:text-blue-600"
-                    : "text-white hover:text-blue-300"
-                }`}
-              >
-                {item.name}
-                <span className="absolute -bottom-1 left-0 h-[2px] w-0 rounded-full bg-blue-500 transition-all duration-300 group-hover:w-full" />
-              </a>
-            ))}
+            {navItems.slice(0, 3).map((item, i) => {
+              const active = isActive(item.path);
+              return (
+                <a
+                  key={i}
+                  href={item.path}
+                  className={`group relative text-xs font-medium transition whitespace-nowrap ${
+                    active 
+                      ? "text-blue-600" 
+                      : scrolled
+                        ? "text-slate-700 hover:text-blue-600"
+                        : "text-white hover:text-blue-300"
+                  }`}
+                >
+                  {item.name}
+                  <span 
+                    className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-blue-500 transition-all duration-300 ${
+                      active ? "w-full" : "w-0 group-hover:w-full"
+                    }`} 
+                  />
+                </a>
+              );
+            })}
             
             <div className="flex items-center gap-2">
               <button 
@@ -254,12 +454,16 @@ function Header() {
           {isAuthenticated && (
             <div className="px-4 sm:px-5 py-3 bg-blue-50 border-b border-blue-100">
               <div className="flex items-center gap-2">
-                <FaUserCircle className="text-blue-600 text-xl" />
+                <div className="w-9 h-9 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 flex items-center justify-center text-white font-semibold text-sm">
+                  {userData?.name ? userData.name.charAt(0).toUpperCase() : 'U'}
+                </div>
                 <div>
                   <p className="text-sm font-medium text-gray-700">
-                    {userData?.name || userData?.email}
+                    {userData?.name || 'User'}
                   </p>
-                  <p className="text-xs text-gray-500">Logged in</p>
+                  <p className="text-xs text-gray-500">
+                    {userData?.email || 'user@example.com'}
+                  </p>
                 </div>
               </div>
             </div>
@@ -267,16 +471,26 @@ function Header() {
 
           {/* LINKS */}
           <div className="flex flex-col gap-1 p-4 sm:p-5 overflow-y-auto max-h-[calc(100vh-120px)]">
-            {mobileNavItems.map((item, i) => (
-              <a
-                key={i}
-                href={item.path}
-                className="rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base text-slate-700 transition hover:bg-blue-50 hover:text-blue-600"
-                onClick={() => setIsOpen(false)}
-              >
-                {item.name}
-              </a>
-            ))}
+            {mobileNavItems.map((item, i) => {
+              const active = isActive(item.path);
+              return (
+                <a
+                  key={i}
+                  href={item.path}
+                  className={`rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base transition ${
+                    active 
+                      ? "bg-blue-50 text-blue-600 font-semibold" 
+                      : "text-slate-700 hover:bg-blue-50 hover:text-blue-600"
+                  }`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.name}
+                  {active && (
+                    <span className="ml-2 text-xs text-blue-600">●</span>
+                  )}
+                </a>
+              );
+            })}
 
             {/* CTA Buttons */}
             <div className="mt-4 sm:mt-6 flex flex-col gap-2 sm:gap-3">
@@ -288,12 +502,26 @@ function Header() {
               </button>
               
               {isAuthenticated ? (
-                <button 
-                  onClick={handleLogout}
-                  className="rounded-xl border-2 border-red-500 py-2.5 sm:py-3 font-semibold text-sm sm:text-base text-red-500 transition hover:bg-red-50"
-                >
-                  Logout
-                </button>
+                <>
+                  <button 
+                    onClick={() => {
+                      setIsOpen(false);
+                      router.push('/profile');
+                    }}
+                    className="rounded-xl border-2 border-blue-600 py-2.5 sm:py-3 font-semibold text-sm sm:text-base text-blue-600 transition hover:bg-blue-50"
+                  >
+                    My Profile
+                  </button>
+                  <button 
+                    onClick={() => {
+                      setIsOpen(false);
+                      handleLogout();
+                    }}
+                    className="rounded-xl border-2 border-red-500 py-2.5 sm:py-3 font-semibold text-sm sm:text-base text-red-500 transition hover:bg-red-50"
+                  >
+                    Logout
+                  </button>
+                </>
               ) : (
                 <button 
                   onClick={handleSignup}
@@ -306,6 +534,23 @@ function Header() {
           </div>
         </div>
       </div>
+
+      {/* Add CSS Animation */}
+      <style jsx>{`
+        @keyframes slideDown {
+          from {
+            opacity: 0;
+            transform: translateY(-10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-slideDown {
+          animation: slideDown 0.3s ease-out;
+        }
+      `}</style>
     </>
   );
 }

@@ -23,7 +23,9 @@ import {
   ShieldCheck,
   Briefcase,
   FileText,
-  Download
+  Download,
+  MessageSquare,
+  Send
 } from 'lucide-react';
 
 export default function page() {
@@ -35,6 +37,9 @@ export default function page() {
 
   // Accordion FAQ State (null means all closed)
   const [openFaq, setOpenFaq] = useState(0);
+
+  // Contact Form State
+  const [submitted, setSubmitted] = useState(false);
 
   const heroSlides = [
     {
@@ -78,6 +83,13 @@ export default function page() {
   const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
 
+  // Handle form submission
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+    // Add your form submission logic here
+    setTimeout(() => setSubmitted(false), 5000);
+  };
 
   const valueProps = [
     {
@@ -208,7 +220,7 @@ export default function page() {
         className="absolute inset-0 bg-cover bg-center transition-transform duration-[7000ms] ease-out"
         style={{
           backgroundImage: `url('${slide.image}')`,
-          backgroundColor: '#343537', // Fallback color
+          backgroundColor: '#494b4e', // Fallback color
           backgroundBlendMode: 'overlay', // This creates a subtle dark overlay
         }}
       />
@@ -543,82 +555,123 @@ export default function page() {
         </div>
       </section>
 
-      {/* 8. HIGH-END REGISTRATION HUB / INQUIRY SECTION */}
-      <section id="enroll" className="bg-slate-900 text-white py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-        {/* Abstract decorative graphic patterns */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
+   {/* 8. HIGH-END REGISTRATION HUB / INQUIRY SECTION - UPDATED WITH SMALLER FORM */}
+<section id="enroll" className="bg-slate-900 text-white py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+  {/* Abstract decorative graphic patterns */}
+  <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+  <div className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 relative z-10">
+  <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-20 relative z-10">
 
-          <div className="lg:col-span-6 space-y-6 flex flex-col justify-center">
-            <h3 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-              Initiate Professional <br />Systems Onboarding
-            </h3>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-light text-justify">
-              Connect directly with our validation team. Whether you are an individual technician tracking open career enrollment pathways or a group industrial lead targeting tailored crew upskilling modules.
-            </p>
+    <div className="lg:col-span-5 space-y-4 flex flex-col justify-center">
+      <h3 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+        Initiate Professional <br />Systems Onboarding
+      </h3>
+      <p className="text-slate-300 text-sm leading-relaxed font-light text-justify">
+        Connect directly with our validation team. Whether you are an individual technician tracking open career enrollment pathways or a group industrial lead targeting tailored crew upskilling modules.
+      </p>
 
-            <div className="space-y-4 pt-4 text-xs sm:text-sm">
-              <a href="/Contact_us" className="flex items-center gap-4 group cursor-pointer">
-                <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                  <Phone className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-slate-400 text-[10px] font-bold tracking-widest uppercase">Direct Helpdesk</p>
-                  <p className="font-semibold text-white mt-0.5 group-hover:text-blue-400 transition-colors">Contact Admissions Office</p>
-                </div>
-              </a>
-
-              <div className="flex items-center gap-4 group">
-                <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-slate-400 text-[10px] font-bold tracking-widest uppercase">Operations Core Base</p>
-                  <p className="font-semibold text-white mt-0.5">Jamshedpur, Jharkhand, India</p>
-                </div>
-              </div>
-            </div>
-
-
+      <div className="space-y-3 pt-2 text-xs sm:text-sm">
+        <a href="/Contact_us" className="flex items-center gap-3 group cursor-pointer">
+          <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+            <Phone className="w-3.5 h-3.5" />
           </div>
-
-          {/* Registration Form Box */}
-          <div className="lg:col-span-6 bg-white text-slate-900 p-6 sm:p-10 rounded-3xl shadow-2xl space-y-5 border border-slate-100">
-            <div>
-              <h4 className="text-lg font-black text-slate-900 tracking-tight">Onboarding Intake Portal</h4>
-              <p className="text-xs text-slate-400 mt-1">Complete your basic  background summary fields below.</p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500"> Name</label>
-                <input type="text" placeholder="Name" className="w-full text-xs p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition-all font-medium" />
-              </div>
-              <div className="space-y-1.5">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500"> Email</label>
-                <input type="email" placeholder="123@company.com" className="w-full text-xs p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition-all font-medium" />
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Contact No.</label>
-              <input type="text" placeholder="+91 XXXXX XXXXX" className="w-full text-xs p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition-all font-medium" />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Academic Background or Industrial Requirements</label>
-              <textarea placeholder="Specify if 10+2/ITI student looking for course tracks or corporate team training..." rows={3} className="w-full text-xs p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition-all font-medium resize-none"></textarea>
-            </div>
-
-            <button className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-xl text-xs tracking-widest uppercase transition-all shadow-lg shadow-blue-600/20 active:scale-[0.99]">
-              Transmit Enrollment Details
-            </button>
+          <div>
+            <p className="text-slate-400 text-[9px] font-bold tracking-widest uppercase">Direct Helpdesk</p>
+            <p className="font-semibold text-white text-sm group-hover:text-blue-400 transition-colors">Contact Admissions Office</p>
           </div>
+        </a>
 
+        <div className="flex items-center gap-3 group">
+          <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+            <MapPin className="w-3.5 h-3.5" />
+          </div>
+          <div>
+            <p className="text-slate-400 text-[9px] font-bold tracking-widest uppercase">Operations Core Base</p>
+            <p className="font-semibold text-white text-sm">Jamshedpur, Jharkhand, India</p>
+          </div>
         </div>
-      </section>
+      </div>
+    </div>
+
+    {/* SMALLER CONTACT FORM */}
+    <div className="lg:col-span-6 lg:col-start-7">
+      <div className="bg-white border shadow-xl rounded-2xl overflow-hidden">
+        <div className="bg-blue-900 text-white p-4">
+          <div className="flex items-center gap-2.5">
+            <MessageSquare className="w-5 h-5" />
+            <div>
+              <h3 className="font-bold text-base">
+                Send Us A Message
+              </h3>
+              <p className="text-blue-200 text-xs">
+                Fill out the form and we'll contact you soon.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <form
+          onSubmit={handleSubmit}
+          className="p-5 space-y-3.5"
+        >
+          <div className="grid md:grid-cols-2 gap-3">
+            <input
+              type="text"
+              placeholder="Full Name"
+              required
+              className="border rounded-lg px-3 py-2 text-sm outline-none focus:border-blue-600 text-slate-900"
+            />
+
+            <input
+              type="tel"
+              placeholder="Phone Number"
+              required
+              className="border rounded-lg px-3 py-2 text-sm outline-none focus:border-blue-600 text-slate-900"
+            />
+          </div>
+
+          <input
+            type="email"
+            placeholder="Email Address"
+            required
+            className="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:border-blue-600 text-slate-900"
+          />
+
+          <select className="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:border-blue-600 text-slate-900">
+            <option>Select Enquiry Type</option>
+            <option>Admission</option>
+            <option>Corporate Training</option>
+            <option>Placement Support</option>
+            <option>General Enquiry</option>
+          </select>
+
+          <textarea
+            rows="4"
+            placeholder="Write your message..."
+            required
+            className="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:border-blue-600 resize-none text-slate-900"
+          />
+
+          {submitted ? (
+            <div className="bg-green-50 border border-green-200 text-green-700 p-3 rounded-lg text-sm">
+              Message sent successfully!
+            </div>
+          ) : (
+            <button
+              type="submit"
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg flex justify-center items-center gap-2 transition text-sm"
+            >
+              Send Message
+              <Send className="w-4 h-4" />
+            </button>
+          )}
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
 
     </div>
   );
