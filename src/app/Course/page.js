@@ -189,7 +189,7 @@ export default function HydraulicTechnicianCourse() {
                   <a href='/Signup'>Apply Now</a>  <ArrowRight className="w-4 h-4" />
                 </button>
                 <button className="bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white font-semibold px-8 py-3.5 rounded-xl transition-all duration-300 inline-flex items-center gap-2 border border-white/20">
-                  <PlayCircle className="w-4 h-4" /> <a href= '/Resilient Institute Information Brochure.pdf'> Download Brochure</a>
+                  <PlayCircle className="w-4 h-4" /> <a href= '/Resilient-Prospectus.pdf'> Download Brochure</a>
                 </button>
               </div>
 

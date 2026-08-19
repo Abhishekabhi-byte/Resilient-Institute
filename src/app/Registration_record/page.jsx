@@ -34,7 +34,7 @@ export default function RegistrationRecordAdmin() {
 
   const [files, setFiles] = useState({ marksheet: null, passportPhoto: null });
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.resilientts.in/api/";
   const BASE_URL = API_URL.replace("/api", "");
 
   useEffect(() => {

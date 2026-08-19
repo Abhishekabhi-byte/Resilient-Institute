@@ -376,7 +376,7 @@ export default function page() {
 
             <div className="mt-10 pt-6 border-t border-slate-100 flex items-center justify-between flex-wrap gap-4 text-xs font-bold tracking-wide text-slate-400">
               <span>ESTABLISHED IN JAMSHEDPUR INDUSTRIAL REALM</span>
-              <a href="course-offered.pdf" className="text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 group">
+              <a href="Resilient-Broucher.pdf" className="text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 group">
                 Request Syllabus PDF <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </a>
             </div>
@@ -469,12 +469,12 @@ export default function page() {
                 <FileText className="w-7 h-7 text-blue-600" />
               </div>
               <div>
-                <h4 className="text-lg font-bold text-slate-900">Download Course Brochure</h4>
+                <h4 className="text-lg font-bold text-slate-900">Download Corporate Course </h4>
                 <p className="text-sm text-slate-600">Get complete details about our training programs, curriculum, and fee structure</p>
               </div>
             </div>
             <a 
-              href="/Resilient-Institute-CORPORATE-TRAINING-INFORMATION.pdf" 
+              href="/Resilient-Corporate.pdf" 
               download
               className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-blue-600/20 hover:shadow-blue-600/40 hover:-translate-y-0.5 flex-shrink-0"
             >
